@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telepizza | De Compartir Piso a Compartir Pizza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --red: #E30613; --yellow: #FFDE59; --dark: #1a1a1a; --white: #ffffff; --gray: #f9f9f9; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; color: var(--dark); scroll-behavior: smooth; }
+        
+        /* Navegación */
+        nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { font-weight: 900; color: var(--red); font-size: 1.5rem; text-decoration: none; }
+        .nav-buttons { display: flex; gap: 15px; }
+
+        /* Hero */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2000');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; padding: 0 20px;
+        }
+
+        /* Nueva Sección: ¿De qué va esto? */
+        .intro-section { padding: 80px 10%; text-align: center; background: var(--white); }
+        .intro-section h2 { color: var(--red); font-size: 2.8rem; font-weight: 900; margin-bottom: 30px; }
+        .intro-section p { max-width: 900px; margin: 0 auto 20px; font-size: 1.2rem; line-height: 1.6; color: #333; }
+
+        /* Kit Section */
+        .kit-section { padding: 60px 5%; background: var(--gray); text-align: center; }
+        .kit-text-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 40px auto; }
+        .kit-text-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); text-align: left; border-top: 5px solid var(--red); }
+
+        /* SECCIÓN RETO */
+        .reto-section { padding: 80px 5%; text-align: center; background: white; }
+        .reto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1100px; margin: 40px auto; }
+        .reto-card { background: var(--gray); padding: 50px 30px; border-radius: 25px; transition: 0.3s; }
+        .reto-card h1 { color: var(--red); font-size: 3rem; margin: 0 0 15px 0; }
+        .reto-card h3 { text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; font-weight: 900; }
+        
+        .consuelo-box { 
+            max-width: 1100px; margin: 0 auto; padding: 50px; border: 1px solid #eee; border-radius: 30px; 
+            background: white; margin-top: 40px;
+        }
+
+        /* Formulario */
+        #pagina-inscripcion { display: none; padding: 100px 5%; background: var(--gray); }
+        .form-container { max-width: 750px; margin: 0 auto; background: white; padding: 60px; border-radius: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 25px; }
+        input, select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; margin-top: 8px; font-family: inherit; box-sizing: border-box; }
+
+        /* Botones */
+        .btn { background: var(--red); color: white; padding: 15px 30px; text-decoration: none; border-radius: 50px; font-weight: bold; display: inline-block; transition: 0.3s; border: none; cursor: pointer; font-size: 0.9rem; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(227,6,19,0.3); }
+        .btn-order { background: var(--yellow); color: var(--dark); }
+        .btn-order:hover { background: #f7d138; box-shadow: 0 10px 20px rgba(255, 222, 89, 0.3); }
+
+        footer { background: var(--dark); color: #666; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo" onclick="mostrarLanding()">telepizza</a>
+        <div class="nav-buttons">
+            <button onclick="mostrarInscripcion()" class="btn">REGISTRAR VÍDEO</button>
+            <a href="https://www.telepizza.es/" target="_blank" class="btn btn-order">HACER PEDIDO</a>
+        </div>
+    </nav>
+
+    <main id="landing">
+        <section class="hero">
+            <h1 style="font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1;">COMPARTIR PISO TE DIVIDE.<br><span style="background: var(--red); color:white; padding: 5px 20px;">COMPARTIR PIZZA TE UNE.</span></h1>
+            <div style="margin-top: 30px;">
+                 <a href="https://www.telepizza.es/" target="_blank" class="btn btn-order" style="padding: 20px 50px; font-size: 1.2rem;">¡PIDE AHORA TU TREGUA!</a>
+            </div>
+        </section>
+
+        <section class="intro-section">
+            <h2>¿De qué va esto?</h2>
+            <p>Compartir piso tiene sus <strong>dramas</strong>: platos sin fregar, notas en la nevera y turnos de basura olvidados. En Telepizza sabemos que la convivencia es un reto, por eso hemos creado la campaña definitiva para celebrar el caos, las bromas y las reconciliaciones que solo ocurren entre cuatro paredes.</p>
+            <p>Queremos premiar vuestra convivencia con un 10% de descuento directo, regalos exclusivos en cada pedido y un gran premio final.</p>
+        </section>
+
+        <section class="kit-section">
+            <div style="background: var(--red); color:white; display:inline-block; padding: 5px 15px; border-radius: 5px; font-weight: bold; margin-bottom: 20px; font-size: 0.8rem;">NUEVO PACKAGING</div>
+            <h2 style="font-size: 2.8rem; margin: 0;">Vuestro Kit de Supervivencia</h2>
+            
+            <div class="kit-text-grid">
+                <div class="kit-text-card">
+                    <h3>El Juego de la Caja</h3>
+                    <p>Hemos convertido nuestra caja en un tablero real. La única forma de decidir quién limpia el baño o baja la basura de la forma más justa: jugando.</p>
+                </div>
+                <div class="kit-text-card">
+                    <h3>Planificador Magnético</h3>
+                    <p>Consigue imanes exclusivos para organizar las tareas. Busca la paz mental en tu casa. <br><br><strong style="color:var(--red)">*Unidades Limitadas*</strong></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <p style="font-size: 1.1rem; margin-bottom: 25px;">¿A qué esperas para conseguir el tuyo?</p>
+                <a href="https://www.telepizza.es/" target="_blank" class="btn btn-order">PEDIR PIZZA + KIT DE REGALO</a>
+            </div>
+        </section>
+
+        <section id="reto" class="reto-section">
+            <h2 style="font-size: 2.8rem; margin-bottom: 15px;">Participa en el Reto #CompartirPizza</h2>
+            <p style="color: #666; margin-bottom: 50px; font-size: 1.2rem;">¿Tienes una anécdota divertida de tu piso? ¡Grábala y gana!</p>
+
+            <div class="reto-grid">
+                <div class="reto-card">
+                    <h1>01</h1>
+                    <h3>GRABA</h3>
+                    <p>Un vídeo de 15-45s mostrando el caos o la tregua de tu piso.</p>
+                </div>
+                <div class="reto-card">
+                    <h1>02</h1>
+                    <h3>SUBE</h3>
+                    <p>Publícalo en TikTok o Reels con #RetoCompartirPizza y menciónanos.</p>
+                </div>
+                <div class="reto-card">
+                    <h1>03</h1>
+                    <h3>GANA</h3>
+                    <p><strong>1.000€ + Un año de Pizza gratis</strong> para el mejor vídeo.</p>
+                </div>
+            </div>
+
+            <div class="consuelo-box">
+                <h3 style="font-size: 1.6rem; margin-top: 0;">¿No has ganado el primer premio?</h3>
+                <p style="font-size: 1.1rem;">Si tu vídeo cumple las bases, ¡te regalamos <strong>4 pizzas gratis</strong> para que sigas compartiendo con tus compis!</p>
+                <button onclick="mostrarInscripcion()" class="btn" style="margin-top: 30px; text-transform: uppercase; letter-spacing: 1px;">Inscribir mi vídeo aquí</button>
+            </div>
+        </section>
+    </main>
+
+    <section id="pagina-inscripcion">
+        <div class="form-container">
+            <h2 style="color: var(--red); font-size: 2.2rem; margin-top: 0;">Registro de Participación</h2>
+            <p style="color: #666; margin-bottom: 40px;">Completa el formulario para entrar en el sorteo de los 1.000€ y el año de pizza gratis.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('¡Gracias por participar! Hemos recibido tus datos correctamente.'); mostrarLanding();">
+                <div class="form-group">
+                    <label>Nombre y Apellidos</label>
+                    <input type="text" required placeholder="Tu nombre real">
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="form-group" style="flex:1">
+                        <label>Email</label>
+                        <input type="email" required placeholder="email@ejemplo.com">
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label>Teléfono</label>
+                        <input type="tel" required placeholder="600 00 00 00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Provincia donde vives (España)</label>
+                    <select required>
+                        <option value="">Selecciona tu provincia...</option>
+                        <option>Madrid</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option>
+                        <option>Zaragoza</option><option>Málaga</option><option>Murcia</option><option>Otras...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Plataforma y Usuario</label>
+                    <div style="display: flex; gap: 15px;">
+                        <select style="flex: 1;"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option></select>
+                        <input type="text" placeholder="@tu_usuario" style="flex: 2;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Enlace directo al vídeo</label>
+                    <input type="url" placeholder="https://www.tiktok.com/..." required>
+                </div>
+                <div class="form-group">
+                    <label style="font-weight: normal; font-size: 0.9rem;">
+                        <input type="checkbox" required style="width: auto; margin-right: 10px;"> He leído y acepto las bases legales de la campaña.
+                    </label>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px; text-transform: uppercase;">Enviar mi participación</button>
+                <p style="text-align: center; margin-top: 25px;"><a href="#" onclick="mostrarLanding()" style="color: #999; text-decoration: none;">&larr; Volver a la página principal</a></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>telepizza &copy; 2026 - De Compartir Piso a Compartir Pizza<br>Donde acaba el mal rollo, empieza el plan.</p>
+    </footer>
+
+    <script>
+        function mostrarInscripcion() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('pagina-inscripcion').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+        function mostrarLanding() {
+            document.getElementById('landing').style.display = 'block';
+            document.getElementById('pagina-inscripcion').style.display = 'none';
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
